@@ -1,6 +1,8 @@
 
 import { useState } from "react";
 import { Link } from "react-router-dom";
+const API_URL =
+    import.meta.env.VITE_API_URL || "http://localhost:5000";
 
 function ChatWidget() {
     const [isOpen, setIsOpen] = useState(false);
@@ -35,7 +37,7 @@ function ChatWidget() {
 
         try {
             const response = await fetch(
-                "http://localhost:5000/api/ai/chat",
+                `${API_URL}/api/ai/chat`,
                 {
                     method: "POST",
                     headers: {
@@ -123,78 +125,78 @@ function ChatWidget() {
                                 {msg.role === "assistant" &&
                                     msg.recommendations?.length > 0 && (
 
-                                    <div className="ai-recommendations">
+                                        <div className="ai-recommendations">
 
-                                        {msg.recommendations.map((pg) => (
-                                            <article
-                                                className="ai-pg-card"
-                                                key={pg.id}
-                                            >
-                                                <Link
-                                                    to={`/pg/${pg.id}`}
-                                                    className="ai-pg-image-link"
-                                                    onClick={() => setIsOpen(false)}
+                                            {msg.recommendations.map((pg) => (
+                                                <article
+                                                    className="ai-pg-card"
+                                                    key={pg.id}
                                                 >
-                                                    <img
-                                                        src={pg.images?.[0]}
-                                                        alt={pg.name}
-                                                        loading="lazy"
-                                                    />
-                                                </Link>
+                                                    <Link
+                                                        to={`/pg/${pg.id}`}
+                                                        className="ai-pg-image-link"
+                                                        onClick={() => setIsOpen(false)}
+                                                    >
+                                                        <img
+                                                            src={pg.images?.[0]}
+                                                            alt={pg.name}
+                                                            loading="lazy"
+                                                        />
+                                                    </Link>
 
-                                                <div className="ai-pg-content">
+                                                    <div className="ai-pg-content">
 
-                                                    <div className="ai-pg-top">
-                                                        <div>
-                                                            <h4>{pg.name}</h4>
-                                                            <p>
-                                                                📍 {pg.location}
-                                                            </p>
+                                                        <div className="ai-pg-top">
+                                                            <div>
+                                                                <h4>{pg.name}</h4>
+                                                                <p>
+                                                                    📍 {pg.location}
+                                                                </p>
+                                                            </div>
+
+                                                            <span className="ai-pg-rating">
+                                                                ★ {pg.rating}
+                                                            </span>
                                                         </div>
 
-                                                        <span className="ai-pg-rating">
-                                                            ★ {pg.rating}
-                                                        </span>
-                                                    </div>
-
-                                                    <div className="ai-pg-tags">
-                                                        <span>{pg.type}</span>
-                                                        <span>{pg.sharing}</span>
-                                                    </div>
-
-                                                    <div className="ai-pg-amenities">
-                                                        {pg.amenities?.slice(0, 4).map(
-                                                            (amenity) => (
-                                                                <span key={amenity}>
-                                                                    {amenity}
-                                                                </span>
-                                                            )
-                                                        )}
-                                                    </div>
-
-                                                    <div className="ai-pg-footer">
-                                                        <div>
-                                                            <strong>
-                                                                ₹{Number(pg.price).toLocaleString("en-IN")}
-                                                            </strong>
-                                                            <small>/ month</small>
+                                                        <div className="ai-pg-tags">
+                                                            <span>{pg.type}</span>
+                                                            <span>{pg.sharing}</span>
                                                         </div>
 
-                                                        <Link
-                                                            to={`/pg/${pg.id}`}
-                                                            className="ai-pg-view-btn"
-                                                            onClick={() => setIsOpen(false)}
-                                                        >
-                                                            View Details →
-                                                        </Link>
+                                                        <div className="ai-pg-amenities">
+                                                            {pg.amenities?.slice(0, 4).map(
+                                                                (amenity) => (
+                                                                    <span key={amenity}>
+                                                                        {amenity}
+                                                                    </span>
+                                                                )
+                                                            )}
+                                                        </div>
+
+                                                        <div className="ai-pg-footer">
+                                                            <div>
+                                                                <strong>
+                                                                    ₹{Number(pg.price).toLocaleString("en-IN")}
+                                                                </strong>
+                                                                <small>/ month</small>
+                                                            </div>
+
+                                                            <Link
+                                                                to={`/pg/${pg.id}`}
+                                                                className="ai-pg-view-btn"
+                                                                onClick={() => setIsOpen(false)}
+                                                            >
+                                                                View Details →
+                                                            </Link>
+                                                        </div>
+
                                                     </div>
+                                                </article>
+                                            ))}
 
-                                                </div>
-                                            </article>
-                                        ))}
-
-                                    </div>
-                                )}
+                                        </div>
+                                    )}
                             </div>
                         ))}
 

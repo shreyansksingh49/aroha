@@ -1,29 +1,122 @@
-
-import { Link } from "react-router-dom";
+import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
 
 function Navbar() {
-  return (
-    <header className="navbar">
+    const { user, profile, loading, logout } = useAuth();
+    const navigate = useNavigate();
 
-      {/* Logo - opens homepage */}
-      <Link to="/" className="logo">
-        Ghar<span>Se</span>
-      </Link>
+    const [logoutError, setLogoutError] = useState("");
 
-      {/* Navigation */}
-      <nav className="nav-links">
-        <Link to="/pgs">Find a PG</Link>
-        <Link to="/list-your-pg">List Your PG</Link>
-        <Link to="/about">About Us</Link>
-      </nav>
+    async function handleLogout() {
+        setLogoutError("");
 
-      {/* Login */}
-      <button className="login-btn">
-        Login
-      </button>
+        try {
+            await logout();
+            navigate("/");
+        } catch (error) {
+            setLogoutError(error.message);
+        }
+    }
 
-    </header>
-  );
+    return (
+        <header className="navbar">
+
+            <Link to="/" className="logo">
+                Aro<span>ha</span>
+            </Link>
+
+            <nav className="nav-links">
+
+                <Link to="/pgs">Find a PG</Link>
+
+                {user && profile?.role === "owner" ? (
+
+                    <>
+                        <Link to="/owner-dashboard">
+                            Dashboard
+                        </Link>
+
+                        <Link to="/enquiries">
+                            Received Enquiries
+                        </Link>
+                    </>
+
+                ) : user && profile?.role === "student" ? (
+
+                    <Link to="/enquiries">
+                        My Enquiries
+                    </Link>
+
+                ) : !user && !loading ? (
+
+                    <Link to="/list-your-pg">
+                        List Your PG
+                    </Link>
+
+                ) : null}
+
+            </nav>
+
+            <div className="nav-auth">
+
+                {loading ? (
+
+                    <span className="nav-user">
+                        Loading...
+                    </span>
+
+                ) : user ? (
+
+                    <>
+                        <div className="nav-user-info">
+
+                            <span className="nav-user">
+                                Hi, {
+                                    profile?.full_name
+                                        ?.split(" ")[0] || "User"
+                                }
+                            </span>
+
+                            {profile && (
+                                <small className="nav-user-role">
+                                    {profile.role === "owner"
+                                        ? "PG Owner"
+                                        : "Student"}
+                                </small>
+                            )}
+
+                        </div>
+
+                        <button
+                            className="login-btn"
+                            onClick={handleLogout}
+                        >
+                            Logout
+                        </button>
+                    </>
+
+                ) : (
+
+                    <button
+                        className="login-btn"
+                        onClick={() => navigate("/login")}
+                    >
+                        Login
+                    </button>
+
+                )}
+
+                {logoutError && (
+                    <small role="alert" className="nav-error">
+                        {logoutError}
+                    </small>
+                )}
+
+            </div>
+
+        </header>
+    );
 }
 
 export default Navbar;

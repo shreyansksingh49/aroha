@@ -1,8 +1,7 @@
-
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useSearchParams } from "react-router-dom";
 import PGCard from "../components/PGCard";
-import pgs from "../data/pgs";
+import { getPGs } from "../services/api";
 
 function Pgs() {
     const [searchParams] = useSearchParams();
@@ -13,6 +12,38 @@ function Pgs() {
     const [search, setSearch] = useState(initialLocation);
     const [budget, setBudget] = useState(initialBudget);
     const [type, setType] = useState("all");
+
+    const [pgs, setPgs] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState("");
+
+    useEffect(() => {
+        let cancelled = false;
+
+        async function loadPGs() {
+            try {
+                const data = await getPGs();
+
+                if (!cancelled) {
+                    setPgs(data);
+                }
+            } catch (error) {
+                if (!cancelled) {
+                    setError(error.message);
+                }
+            } finally {
+                if (!cancelled) {
+                    setLoading(false);
+                }
+            }
+        }
+
+        loadPGs();
+
+        return () => {
+            cancelled = true;
+        };
+    }, []);
 
     const filteredPGs = pgs.filter((pg) => {
         const matchesLocation = pg.location
@@ -74,21 +105,34 @@ function Pgs() {
 
             </div>
 
-            <p className="results-count">
-                {filteredPGs.length} properties found
-            </p>
-
-            <section className="pg-grid">
-                {filteredPGs.length > 0 ? (
-                    filteredPGs.map((pg) => (
-                        <PGCard key={pg.id} pg={pg} />
-                    ))
-                ) : (
-                    <p className="no-results">
-                        No PGs match your search. Try changing your filters.
+            {loading ? (
+                <p className="results-count">
+                    Loading properties...
+                </p>
+            ) : error ? (
+                <p className="no-results">
+                    {error} Please try again later.
+                </p>
+            ) : (
+                <>
+                    <p className="results-count">
+                        {filteredPGs.length} properties found
                     </p>
-                )}
-            </section>
+
+                    <section className="pg-grid">
+                        {filteredPGs.length > 0 ? (
+                            filteredPGs.map((pg) => (
+                                <PGCard key={pg.id} pg={pg} />
+                            ))
+                        ) : (
+                            <p className="no-results">
+                                No PGs match your search.
+                                Try changing your filters.
+                            </p>
+                        )}
+                    </section>
+                </>
+            )}
 
         </main>
     );
