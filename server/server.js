@@ -10,6 +10,11 @@ const { default: pgRoutes } = await import("./routes/pgRoutes.js");
 const app = express();
 const PORT = process.env.PORT || 5000;
 
+// Render reverse proxy configuration
+if (process.env.RENDER === "true") {
+    app.set("trust proxy", 1);
+}
+
 const allowedOrigins = [
     "http://localhost:5173",
     "http://localhost:4173",

@@ -8,6 +8,10 @@ function Navbar() {
 
     const [logoutError, setLogoutError] = useState("");
 
+    const fullName = profile?.full_name?.trim() || "User";
+    const firstName = fullName.split(" ")[0];
+    const avatarLetter = firstName.charAt(0).toUpperCase();
+
     async function handleLogout() {
         setLogoutError("");
 
@@ -69,22 +73,30 @@ function Navbar() {
                 ) : user ? (
 
                     <>
-                        <div className="nav-user-info">
+                        <div className="nav-profile">
 
-                            <span className="nav-user">
-                                Hi, {
-                                    profile?.full_name
-                                        ?.split(" ")[0] || "User"
-                                }
-                            </span>
+                            <div
+                                className="user-avatar"
+                                aria-hidden="true"
+                            >
+                                {avatarLetter}
+                            </div>
 
-                            {profile && (
-                                <small className="nav-user-role">
-                                    {profile.role === "owner"
-                                        ? "PG Owner"
-                                        : "Student"}
-                                </small>
-                            )}
+                            <div className="nav-user-info">
+
+                                <span className="nav-user">
+                                    Hi, {firstName}
+                                </span>
+
+                                {profile && (
+                                    <small className="nav-user-role">
+                                        {profile.role === "owner"
+                                            ? "PG Owner"
+                                            : "Student"}
+                                    </small>
+                                )}
+
+                            </div>
 
                         </div>
 
