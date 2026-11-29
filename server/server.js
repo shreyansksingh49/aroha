@@ -18,7 +18,8 @@ if (process.env.RENDER === "true") {
 const allowedOrigins = [
     "http://localhost:5173",
     "http://localhost:4173",
-    process.env.FRONTEND_URL
+    process.env.FRONTEND_URL,
+    process.env.PREVIEW_FRONTEND_URL
 ].filter(Boolean);
 
 // Allow requests from approved frontend URLs
