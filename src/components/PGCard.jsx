@@ -1,12 +1,15 @@
-
 import { Link } from "react-router-dom";
 
-function PGCard({ pg }) {
+function PGCard({ pg, hometownMatch = false }) {
     return (
         <article className="pg-card">
 
-            <Link to={`/pg/${pg.id}`} className="pg-card-image-link">
+            <Link
+                to={`/pg/${pg.id}`}
+                className="pg-card-image-link"
+            >
                 <div className="pg-card-image">
+
                     <img
                         src={pg.images?.[0]}
                         alt={pg.name}
@@ -20,6 +23,7 @@ function PGCard({ pg }) {
                     <span className="pg-card-rating">
                         ★ {pg.rating}
                     </span>
+
                 </div>
             </Link>
 
@@ -28,25 +32,43 @@ function PGCard({ pg }) {
                 <div className="pg-card-heading">
                     <div>
                         <h3>{pg.name}</h3>
+
                         <p className="pg-card-location">
                             📍 {pg.location}
                         </p>
                     </div>
                 </div>
 
+                {hometownMatch && (
+                    <div className="hometown-match-indicator">
+                        <span>🏡</span>
+
+                        <span>
+                            Hometown match available
+                        </span>
+                    </div>
+                )}
+
                 <div className="pg-card-meta">
                     <span>{pg.sharing}</span>
-                    <span>{pg.amenities?.length || 0} amenities</span>
+
+                    <span>
+                        {pg.amenities?.length || 0} amenities
+                    </span>
                 </div>
 
                 <div className="pg-card-divider"></div>
 
                 <div className="pg-card-footer">
+
                     <div className="pg-card-price">
+
                         <strong>
                             ₹{pg.price.toLocaleString("en-IN")}
                         </strong>
+
                         <span>/ month</span>
+
                     </div>
 
                     <Link
@@ -55,6 +77,7 @@ function PGCard({ pg }) {
                     >
                         View Details →
                     </Link>
+
                 </div>
 
             </div>

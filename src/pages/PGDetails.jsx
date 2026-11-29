@@ -3,6 +3,7 @@ import { useParams, Link } from "react-router-dom";
 import { getPGById } from "../services/api";
 import { useAuth } from "../context/AuthContext";
 import { createEnquiry } from "../services/enquiryService";
+import ResidencyPanel from "../components/ResidencyPanel";
 
 function PGDetails() {
     const { id } = useParams();
@@ -209,9 +210,8 @@ function PGDetails() {
                         <button
                             key={`${image}-${index}`}
                             type="button"
-                            className={`gallery-thumbnail ${
-                                activeImage === index ? "active" : ""
-                            }`}
+                            className={`gallery-thumbnail ${activeImage === index ? "active" : ""
+                                }`}
                             onClick={() => setActiveImage(index)}
                             aria-label={`View property image ${index + 1}`}
                         >
@@ -307,6 +307,16 @@ function PGDetails() {
                         </div>
 
                     </section>
+
+                    {!authLoading &&
+                        user &&
+                        profile?.id === user.id &&
+                        profile?.role === "student" && (
+                            <ResidencyPanel
+                                key={`${user.id}-${pg.id}`}
+                                pg={pg}
+                            />
+                        )}
 
                 </div>
 

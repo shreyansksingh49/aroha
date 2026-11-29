@@ -2905,3 +2905,352 @@ body {
     }
 
 }
+/* ==============================
+   HOMETOWN CONNECT
+============================== */
+
+.residency-panel {
+    margin-top: 32px;
+    padding: 24px;
+    background: #1b1d20;
+    border: 1px solid #303236;
+    border-radius: 16px;
+}
+
+.residency-panel .eyebrow {
+    color: #e86a33;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    margin-bottom: 10px;
+}
+
+.residency-panel h3 {
+    font-size: 23px;
+    color: #f5f5f5;
+    margin-bottom: 12px;
+}
+
+.residency-description {
+    font-size: 14px;
+    line-height: 1.7;
+    color: #a1a1aa;
+}
+
+.residency-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 22px;
+}
+
+.residency-form > label {
+    font-size: 14px;
+    color: #f5f5f5;
+}
+
+.residency-form > input {
+    width: 100%;
+    box-sizing: border-box;
+    background: #111214;
+    border: 1px solid #303236;
+    color: #f5f5f5;
+    padding: 13px 14px;
+    border-radius: 8px;
+    font: inherit;
+    outline: none;
+}
+
+.residency-form > input:focus {
+    border-color: #e86a33;
+}
+
+.residency-consent {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    line-height: 1.6;
+}
+
+.residency-consent input {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+    margin-top: 3px;
+    accent-color: #e86a33;
+}
+
+.residency-consent span {
+    font-size: 13px;
+    color: #a1a1aa;
+}
+
+.residency-active {
+    padding: 12px 14px;
+    margin-top: 16px;
+    border: 1px solid rgba(74, 222, 128, 0.25);
+    background: rgba(74, 222, 128, 0.08);
+    color: #86efac;
+    border-radius: 8px;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.residency-remove-btn {
+    width: 100%;
+    margin-top: 12px;
+    padding: 12px;
+    border: 1px solid #303236;
+    background: transparent;
+    color: #f87171;
+    border-radius: 8px;
+    cursor: pointer;
+    font: inherit;
+    font-size: 13px;
+}
+
+.residency-remove-btn:hover {
+    background: rgba(248, 113, 113, 0.08);
+}
+
+.residency-privacy {
+    font-size: 12px;
+    line-height: 1.7;
+    color: #a1a1aa;
+    margin-top: 18px;
+}
+
+.residency-panel button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+    .residency-panel {
+        padding: 18px;
+    }
+}
+/* ==============================
+   HOMETOWN MATCHING FILTER
+============================== */
+
+.hometown-filter {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 22px;
+    margin: 20px 0 26px;
+    background: #1b1d20;
+    border: 1px solid rgba(232, 106, 51, 0.35);
+    border-radius: 14px;
+}
+
+.hometown-filter-info {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.hometown-filter-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: rgba(232, 106, 51, 0.12);
+    font-size: 23px;
+}
+
+.hometown-filter-title {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 6px;
+}
+
+.hometown-filter-title h3 {
+    font-size: 17px;
+    font-weight: 600;
+    color: #f5f5f5;
+}
+
+.hometown-exclusive {
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    padding: 5px 8px;
+    border-radius: 5px;
+    background: rgba(232, 106, 51, 0.12);
+    color: #e86a33;
+}
+
+.hometown-filter-info p {
+    font-size: 13px;
+    line-height: 1.6;
+    color: #a1a1aa;
+}
+
+.hometown-current {
+    display: block;
+    color: #e86a33 !important;
+    font-size: 12px;
+    margin-top: 7px;
+}
+
+.hometown-switch {
+    position: relative;
+    display: inline-block;
+    width: 48px;
+    height: 27px;
+    flex-shrink: 0;
+}
+
+.hometown-switch input {
+    position: absolute;
+    opacity: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    cursor: pointer;
+    z-index: 1;
+}
+
+.hometown-slider {
+    position: absolute;
+    inset: 0;
+    background: #404247;
+    border-radius: 30px;
+    transition: 0.2s ease;
+}
+
+.hometown-slider::before {
+    content: "";
+    position: absolute;
+    width: 19px;
+    height: 19px;
+    left: 4px;
+    top: 4px;
+    background: #ffffff;
+    border-radius: 50%;
+    transition: 0.2s ease;
+}
+
+.hometown-switch input:checked + .hometown-slider {
+    background: #e86a33;
+}
+
+.hometown-switch input:checked + .hometown-slider::before {
+    transform: translateX(21px);
+}
+
+.hometown-switch input:disabled {
+    cursor: not-allowed;
+}
+
+.hometown-switch input:disabled + .hometown-slider {
+    opacity: 0.5;
+}
+
+.hometown-switch input:focus-visible + .hometown-slider {
+    outline: 2px solid #e86a33;
+    outline-offset: 4px;
+}
+
+.hometown-login-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 16px;
+    border: 1px solid #e86a33;
+    background: transparent;
+    color: #e86a33;
+    text-decoration: none;
+    border-radius: 8px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: 0.2s ease;
+}
+
+.hometown-login-btn:hover {
+    background: rgba(232, 106, 51, 0.12);
+}
+
+.hometown-match-indicator {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 11px;
+    margin: 12px 0;
+    border-radius: 7px;
+    background: rgba(74, 222, 128, 0.08);
+    border: 1px solid rgba(74, 222, 128, 0.2);
+    color: #86efac;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.hometown-results-label {
+    color: #e86a33;
+}
+
+.hometown-empty {
+    grid-column: 1 / -1;
+    padding: 45px 24px;
+    text-align: center;
+    border: 1px dashed #303236;
+    background: #1b1d20;
+    border-radius: 14px;
+}
+
+.hometown-empty h3 {
+    font-size: 21px;
+    margin-bottom: 12px;
+    color: #f5f5f5;
+}
+
+.hometown-empty p {
+    color: #a1a1aa;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 8px;
+}
+
+.hometown-empty button {
+    margin-top: 18px;
+}
+
+@media (max-width: 600px) {
+    .hometown-filter {
+        padding: 16px;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .hometown-filter-info {
+        gap: 12px;
+    }
+
+    .hometown-filter-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 19px;
+    }
+
+    .hometown-filter-title h3 {
+        font-size: 15px;
+    }
+
+    .hometown-filter-title {
+        gap: 6px;
+    }
+
+    .hometown-login-btn {
+        font-size: 12px;
+    }
+}
