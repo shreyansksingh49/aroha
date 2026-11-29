@@ -324,7 +324,7 @@ function Pgs() {
             ) : (
                 <>
                     <p className="results-count">
-                        {filteredPGs.length} properties found
+                        {filteredPGs.length} {filteredPGs.length === 1 ? "property" : "properties"} found
 
                         {matchingActive && (
                             <span className="hometown-results-label">
